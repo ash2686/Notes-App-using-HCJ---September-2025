@@ -1,0 +1,401 @@
+@import url('https://fonts.googleapis.com/css2?family=Bitcount+Ink:wght,CRSV@100..900,1&family=Charm:wght@400;700&display=swap');
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,body{
+    width: 100vw;
+    height: 100vh;
+}
+
+.main-container{
+    width: 100%;
+    height: 100%;
+    /* background-color: rgba(0, 0, 255,.2); */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+.main-container .app-title{
+    width: 100%;
+    height: 10%;
+    display: flex;
+    flex-direction: column;
+    /* display: center; */
+    align-items: center;
+}
+
+.app-title #export-block{
+    width: 100%;
+    height: 30%;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding-right: 2rem;
+    /* background-color: red; */
+
+}
+
+#export-notes{
+    text-decoration: none;
+    font-size: 1.2rem;
+    margin-top: 1rem;
+
+    /* background-color: beige; */
+}
+
+#export-notes:hover{
+    text-decoration: underline;
+    color: green;
+    cursor: pointer;
+}
+
+.app-title h1{
+    width: 100%;
+    height: 80%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* border-bottom: 2px solid black; */
+    font-family: "Bitcount Ink", system-ui;
+    font-weight: 900;
+    font-size: 2.5rem;
+
+}
+
+
+
+.main-container .main-area{
+    width: 100%;
+    height:90%;
+    display: flex;
+    min-height: 0; /* allow children to shrink */
+
+}
+
+.main-area .left-side{
+    width: 30%;
+    height: 100%;
+    border: 1px solid black;
+    min-height: 0; /* critical */
+
+}
+
+.left-side .left-top{
+    width: 100%;
+    height:20%;
+    /* background-color: rgba(5, 250, 168,.3); */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+    /* padding: 2rem 0 .5rem; */
+    border: 1px solid black;
+    /* background-color: yellow; */
+}
+
+.left-top button{
+    width: 90%;
+    height: 2.5rem;
+    background-color: transparent;
+    border-radius: 5px;
+    font-size: 1rem;
+    min-height: 0; /* critical */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+
+}
+
+#no-of-notes{
+    font-size: .7rem;
+    font-weight: bolder;
+    display: block;
+    color: red;
+}
+
+.left-top input{
+    width: 90%;
+    border-radius: 5px;
+    height: 2rem;
+    padding: 0 1rem;
+    text-align: center;
+}
+
+
+
+.left-top .sort-block{
+    width: 90%;
+    height: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid black;
+    border-radius: 5px;
+    /* background-color: aqua; */
+}
+
+.sort-block label{
+    margin-right: 1rem;
+}
+
+.sort-block select{
+    width: 12rem;
+    height: 1.5rem;
+    text-align: center;
+    background-color: transparent;
+    font-size: .8rem;
+    border: 1px solid black;
+}
+
+select option{
+    background-color: transparent;
+    border-radius: 5px;
+    font-size: .8rem;
+    border-bottom: 1px solid black;
+}
+
+
+.left-side .left-bottom{
+    width: 100%;
+    height: 80%;
+    display:flex;
+    flex-direction: column;
+    /* background-color: red; */
+}
+
+
+
+
+.left-bottom .list-notes{
+    width: 100%;
+    /* height: 85%; */
+    /* background-color: aquamarine; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 1rem 0;
+    flex: 1;
+    min-height: 0; /* important for scroll in flexbox */
+    overflow-y: auto;
+}
+
+.note-entry{
+    border: 1px solid black;
+    width: 95%;
+    height: 7rem;
+    border-radius: 5px;
+    padding: .5rem;
+    margin-bottom: .4rem;
+    overflow: hidden;
+    word-wrap: break-word;
+    flex-shrink: 0; /* stops squishing */
+}
+
+.note-entry:hover{
+    background-color: rgb(240, 236, 236);
+    cursor: pointer;
+}
+
+.note-entry.selected {
+    background-color: rgb(214, 213, 213);
+    border: 2px solid black;
+}
+
+.note-entry h4{
+    /* text-decoration: underline; */
+    width: 100%;
+    height: 30%;
+    color: green;
+    border-bottom: 1px solid rgb(0, 0, 0);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left:.5rem;
+    position: relative
+}
+
+.note-entry h4 .note-number{
+    position: absolute;
+    right: 0;
+    /* border: 1px solid black; */
+    width: 1.3rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    background-color: red;
+    color: white;
+    font-size: .6rem;
+    padding: .4rem;
+}
+
+.note-entry p{
+    width: 100%;
+    height: 30%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis !important;
+    border-bottom: 1px solid black;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding-left: .5rem;
+    word-break:break-all;
+    color: blue;
+}
+
+input::first-letter,textarea::first-letter{
+    text-transform: uppercase;
+}
+
+.time-stamp {
+    color: black !important;
+    font-size: .8rem;
+    border-bottom: none !important;
+    width: 100%;
+    height: 20% !important;
+    display: flex;
+    justify-content: center !important;
+    align-items: center;
+    font-weight: bolder;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    text-align: center;
+    /* border: 1px solid black; */
+}
+
+.left-bottom .delete-button{
+    width: 100%;
+    height: 15%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* background-color: aqua; */
+    border-top: 1px solid black;
+    
+}
+
+.delete-button button{
+    width: 95%;
+    height: 80%;
+    border-radius: 5px;
+    font-size: 1.3rem;
+    background-color: transparent;
+}
+
+.main-area .right-side{
+    width: 70%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.right-side .note-editor{
+    width: 100%;
+    height: 85%;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    /* background-color: aquamarine; */
+}
+
+.note-editor input{
+    border: none;
+    border-bottom: 1px solid black;
+    margin: 1rem 0;
+    padding: 0 1rem;
+    height: 2rem;
+    font-size: 1rem;
+    color: green;
+    font-family: "Charm", cursive;
+    font-weight: bolder;
+}
+
+.note-editor input:active{
+    border: none;
+    border-bottom: 1px solid black;
+    margin: 1rem 0;
+    padding: 0 1rem;
+    height: 2rem;
+}
+
+.note-editor textarea{
+    width: 100%;
+    height: 90%;
+    padding: 1rem;
+    resize:none;
+    font-size: 1.2rem;
+    color: blue;
+    font-family: "Charm", cursive;
+}
+.right-side .save-block{
+    width: 100%;
+    height: 15%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    border: 1px solid black;
+    padding: 1rem;
+
+    /* background-color: blue; */
+}
+
+.save-block button{
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+    border-radius: 5px;
+}
+
+#save-note{
+    width: 85%;
+    font-size: 1.5rem;
+}
+
+#update-note{
+    width:12%;
+    font-size: .8rem;
+    padding: 0 1rem;
+}
+
+
+
+button{
+    box-shadow: 1px 1px 1px 1px grey;
+}
+
+button:hover{
+    background-color: rgba(128, 128, 128,.1);
+}
+
+button:active{
+    transform: translate(1px,2px);
+}
+
+.nt{
+    background-color:rgba(0, 128, 0,.5);
+    border-radius: 2px 2px 0 0;
+    color: black;
+    margin-right: .3rem;
+    padding: 0 .3rem;
+}
+
+.np{
+    background-color: rgba(0, 0, 255,.5);
+    border-radius: 2px 2px 0 0;
+    color: black;
+    margin-right: .3rem;
+    padding: 0 .3rem;
+}
